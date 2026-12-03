@@ -139,6 +139,9 @@ figcaption{position:absolute;left:0;bottom:0;background:rgba(20,20,18,.82);color
 .sem i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .sla-panel .note{font-size:13px;color:#a9a8a2;margin:8px 0 0}
 @media (max-width:720px){.sla-panel{grid-template-columns:minmax(0,1fr)}}
+.dmaic{list-style:none;margin:14px 0 0;padding:0;display:flex;gap:6px;flex-wrap:wrap}
+.dmaic li{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px 10px 6px 6px;font-size:14px;color:var(--ink)}
+.dmaic b{font-family:Saira,system-ui,sans-serif;font-weight:800;background:var(--g);color:var(--y);width:26px;height:26px;border-radius:3px;display:grid;place-items:center;font-size:14px}
 /* aderência */
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:16px}
@@ -262,7 +265,8 @@ footer p{color:#d9d8d2}
   <div class="wrap">
     <div class="sec-head">
       <div><span class="tag">Projetos e melhorias</span><h2>Padrões pensados para durar e escalar</h2></div>
-      <p>Projetos que conduzo ou conduzi no CDSP, todos com o mesmo princípio: padronizar, testar em piloto e só então expandir.</p>
+      <div><p>Projetos concluídos e em andamento no CDSP, guiados pela lógica do DMAIC: entender o problema, padronizar, testar em piloto e controlar para que o ganho se sustente.</p>
+      <ol class="dmaic"><li><b>D</b>Definir</li><li><b>M</b>Medir</li><li><b>A</b>Analisar</li><li><b>I</b>Melhorar</li><li><b>C</b>Controlar</li></ol></div>
     </div>
 
     <article class="case">
