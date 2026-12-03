@@ -150,7 +150,7 @@ figcaption{position:absolute;left:0;bottom:0;background:rgba(20,20,18,.82);color
 .cycle{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
 .cycle li{position:relative;background:var(--g);color:#fff;font-size:15px;font-weight:600;padding:12px 14px 12px 22px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%)}
 .cycle li:first-child{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);padding-left:14px}
-.cycle li:nth-child(3){background:var(--y);color:#1d1d1b}
+.cycle li:nth-child(even){background:#5d5e5a}
 @media (max-width:720px){.defs{grid-template-columns:minmax(0,1fr)}.cycle{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:6px}}
 /* aderência */
 .scroll{overflow-x:auto}
