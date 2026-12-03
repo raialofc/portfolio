@@ -44,7 +44,7 @@ nav a:hover,nav a:focus-visible{opacity:1;color:var(--y)}
 .hero .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
 .badge{display:inline-flex;align-items:center;gap:10px;background:var(--y);color:#1d1d1b;font-weight:700;padding:8px 14px;border-radius:4px;font-size:15px;margin-top:8px}
 .badge svg{flex:none}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:30px;background:#40413e;border:2px solid #40413e}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:30px;background:#40413e;border:2px solid #40413e}
 .stats div{background:var(--g);padding:14px 16px}
 .stats strong{display:block;font-family:Saira;font-size:clamp(26px,3vw,34px);font-weight:800;color:#fff;white-space:nowrap}
 .stats span{font-size:14px;color:#c4c3bd}
@@ -179,7 +179,7 @@ footer p{color:#d9d8d2}
 .fine{font-size:13px;color:#a9a8a2;margin-top:28px}
 .logo-strip{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mut);margin-top:22px}
 .logo-strip img{height:28px;width:auto;background:#fff;padding:4px 8px;border-radius:3px}
-@media (max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.stats div{padding:12px 10px}.stats span{font-size:13px}}
 @media (max-width:900px){.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}.route::before{display:none}.tl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}}
 @media (max-width:720px){
  .hero .wrap,.sec-head,.feira-grid,.case,footer .wrap{grid-template-columns:minmax(0,1fr)}
@@ -213,10 +213,9 @@ footer p{color:#d9d8d2}
       <p class="lead">Analista de Operações Logísticas Pleno na GHT. Identifico processos sem padrão, redesenho o fluxo e conduzo a implantação com as áreas envolvidas, com o conhecimento da operação que garante que a solução funcione na prática.</p>
       <span class="badge"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="#1d1d1b" stroke-width="2.4"/><path d="M8 14l-2 8 6-3 6 3-2-8" fill="none" stroke="#1d1d1b" stroke-width="2.4" stroke-linejoin="round"/></svg>Premiado no programa Valores que Movem 2026</span>
       <div class="stats">
-        <div><strong>Quase 10 anos</strong><span>na logística, da FedEx à GHT</span></div>
+        <div><strong>+9 anos</strong><span>na logística, da FedEx à GHT</span></div>
         <div><strong>37 mil+</strong><span>unidades na transferência UNION → CDSP</span></div>
         <div><strong>5</strong><span>projetos de processo e melhoria</span></div>
-        <div><strong>2 feiras</strong><span>padronizadas: Exposibram e Automec</span></div>
       </div>
     </div>
     <div class="photo"><img src="img/retrato.jpg" alt="Retrato de Kelvin Barbosa da Silva"></div>
