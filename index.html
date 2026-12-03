@@ -57,10 +57,13 @@ nav a:hover,nav a:focus-visible{opacity:1;color:var(--y)}
 .feira-grid figure{margin:0;border-radius:6px;overflow:hidden;background:var(--panel);position:relative}
 .feira-grid figure img{width:100%;height:100%;object-fit:cover}
 figcaption{position:absolute;left:0;bottom:0;background:rgba(20,20,18,.82);color:#fff;font-size:14px;padding:6px 10px;border-top-right-radius:4px}
-.feira-side{display:grid;grid-template-rows:auto auto;gap:16px}
+.feira-side{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:16px}
 .feira-photos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.feira-photos figure{aspect-ratio:3/4}
+.feira-photos figure{min-height:300px}
+.feira-photos figure img{position:absolute;inset:0}
 .main-photo{min-height:360px}
+.expo-col{display:grid;gap:16px}
+.expo{aspect-ratio:16/10}
 .quote{background:var(--g);color:#fff;border-radius:6px;padding:22px 24px;border-left:6px solid var(--y)}
 .quote p{font-size:19px;line-height:1.45;margin-bottom:10px}
 .quote small{color:#c4c3bd;font-size:14px}
@@ -126,6 +129,16 @@ figcaption{position:absolute;left:0;bottom:0;background:rgba(20,20,18,.82);color
 .sw{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin:0 6px 0 2px}
 .sw.y{background:var(--y)}.sw.g{background:var(--ink)}
 @media (max-width:720px){.acc-head{grid-template-columns:minmax(0,1fr)}}
+.sla-panel{background:#232422;border-radius:6px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:20px;color:#eceae4}
+.sla-panel h4{font-family:Saira,system-ui,sans-serif;font-weight:700;font-size:16px;margin:0 0 8px;color:#fff}
+.sla-g,.sla-h{background:#2d2e2b;border-radius:6px;padding:16px}
+.fig2{position:relative;height:220px}
+.fig2>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig2 text{font:13px "Source Sans 3",system-ui,sans-serif;fill:#c4c3bd}
+.sem{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:#c4c3bd;justify-content:center}
+.sem i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.sla-panel .note{font-size:13px;color:#a9a8a2;margin:8px 0 0}
+@media (max-width:720px){.sla-panel{grid-template-columns:minmax(0,1fr)}}
 /* aderência */
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:16px}
@@ -135,6 +148,12 @@ td:first-child{font-weight:600;width:32%}
 td .ok{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--y);margin-right:8px;vertical-align:middle}
 td .dev{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--mut);margin-right:8px;vertical-align:middle}
 .legend{font-size:14px;color:var(--mut);margin-top:12px}
+.fit td:first-child{width:22%}
+.fit td:nth-child(2){width:42%}
+.fit td:nth-child(3){color:var(--mut);font-size:15px}
+.legend .ok,.legend .dev{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin:0 6px 0 2px}
+.legend .ok{background:var(--y)}.legend .dev{border:2px solid var(--mut)}
+@media (max-width:600px){.stack td{width:auto!important}.stack td::before{content:attr(data-l);display:block;font-family:Saira,system-ui,sans-serif;font-weight:700;font-size:12px;color:var(--mut);margin-top:4px}.stack td:first-child::before{display:none}.stack td:first-child{font-size:16px}}
 /* trajetória */
 .tl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:8px}
 .tl div{border-top:4px solid var(--line);padding:14px 10px 0 0;position:relative}
@@ -194,10 +213,10 @@ footer p{color:#d9d8d2}
       <p class="lead">Analista de Operações Logísticas Pleno na GHT. Identifico processos sem padrão, redesenho o fluxo e conduzo a implantação com as áreas envolvidas, com o conhecimento da operação que garante que a solução funcione na prática.</p>
       <span class="badge"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="#1d1d1b" stroke-width="2.4"/><path d="M8 14l-2 8 6-3 6 3-2-8" fill="none" stroke="#1d1d1b" stroke-width="2.4" stroke-linejoin="round"/></svg>Premiado no programa Valores que Movem 2026</span>
       <div class="stats">
-        <div><strong>8+ anos</strong><span>em logística, FedEx e GHT</span></div>
+        <div><strong>Quase 10 anos</strong><span>na logística, da FedEx à GHT</span></div>
         <div><strong>37 mil+</strong><span>unidades na transferência UNION → CDSP</span></div>
         <div><strong>5</strong><span>projetos de processo e melhoria</span></div>
-        <div><strong>90/100</strong><span>meta do novo programa 5S no CD</span></div>
+        <div><strong>2 feiras</strong><span>padronizadas: Exposibram e Automec</span></div>
       </div>
     </div>
     <div class="photo"><img src="img/retrato.jpg" alt="Retrato de Kelvin Barbosa da Silva"></div>
@@ -207,11 +226,11 @@ footer p{color:#d9d8d2}
 <section class="band" id="feiras">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="tag">Case principal</span><h2>Feiras: de um processo sem controle a um macrofluxo premiado</h2></div>
-      <p>Exposibram e Automec. Antes, a separação seguia direto para a embalagem, sem conferência, e romaneio e nota eram gerados por terceiros a partir de uma lista. Assumi a condução e integrei Logística, Marketing e Tributário em um fluxo único.</p>
+      <div><span class="tag">Case principal</span><h2>Padronização de Feiras: Exposibram e Automec</h2></div>
+      <p>O processo de feiras não tinha padrão. Sob minha condução, passou a ter um macrofluxo definido e etapas padronizadas, com mais detalhe, organização e comunicação entre Logística, Marketing e Tributário.</p>
     </div>
     <div class="feira-grid">
-      <figure class="main-photo"><img src="img/exposibram-1.jpg" alt="Estande da GHT na Exposibram"><figcaption>Estande GHT · Exposibram</figcaption></figure>
+      <div class="expo-col"><figure class="expo"><img src="img/expo-estande.jpg" alt="Estande da GHT na feira, com marcas parceiras e pneus e esteiras em exposição"><figcaption>Estande GHT</figcaption></figure><figure class="expo"><img src="img/expo-berco.jpg" alt="Esteira Berco em exposição no estande da GHT"><figcaption>GHT, distribuidor oficial Berco no Brasil</figcaption></figure></div>
       <div class="feira-side">
         <div class="feira-photos">
           <figure><img src="img/equipe-feira.jpg" alt="Kelvin com a equipe no estande da GHT"><figcaption>Com a equipe na montagem</figcaption></figure>
@@ -226,7 +245,7 @@ footer p{color:#d9d8d2}
 
     <div class="flow">
       <h3>O macrofluxo implantado</h3>
-      <p class="sub">Mesmo padrão de conferência dos pedidos da Logística, com documentação fiscal integrada e divergências registradas.</p>
+      <p class="sub">Mesmo padrão de conferência dos pedidos da Logística, com documentação fiscal integrada.</p>
       <ol class="route">
         <li><div class="dot">1</div><b>Separação</b><span>itens da lista da feira</span></li>
         <li><div class="dot">2</div><b>Romaneio</b><span>emitido por mim a partir do separado</span></li>
@@ -235,7 +254,7 @@ footer p{color:#d9d8d2}
         <li><div class="dot">5</div><b>Feira</b><span>envio e exposição</span></li>
         <li><div class="dot">6</div><b>Retorno</b><span>NF de devolução dos itens de fornecedores</span></li>
       </ol>
-      <div class="mkt"><i>Report em tempo real ao Marketing</i> em todas as etapas · divergências documentadas</div>
+      <div class="mkt"><i>Report em tempo real ao Marketing</i> em todas as etapas · processo completo documentado</div>
     </div>
   </div>
 </section>
@@ -250,7 +269,7 @@ footer p{color:#d9d8d2}
     <article class="case">
       <div>
         <h3>Transferência de estoque UNION → CDSP</h3>
-        <p>Projeto com prazo e muitas interdependências: mais de 37 mil unidades e 1.611 tipos de itens, com conferência e conciliação na chave produto + fornecedor.</p>
+        <p>Mais de 37 mil unidades e 1.611 tipos de itens. Planejei e liderei o despacho e a armazenagem no CDSP, em um projeto com prazo e muitas interdependências.</p>
         <h3 style="margin-top:22px">Padronização do endereçamento da UNION</h3>
         <p>Proposta minha, aprovada pela gerência. As locações seguiam um código sem ordem; o novo padrão segue rua, módulo e nível e já é reconhecível por um futuro WMS/SAP.</p>
         <div class="loc">
@@ -282,12 +301,15 @@ footer p{color:#d9d8d2}
         <h3>Indicadores de gestão de estoque</h3>
         <p>Painéis em Excel que acompanho mensalmente para a base nacional:</p>
         <ul>
-          <li><b>SLA de análise de inventário:</b> cada divergência tem prazo de 20 dias para ser concluída, com semáforo por dias em análise. Indicador atual: <b>96% dentro do SLA</b>.</li>
+          <li><b>SLA de análise de inventário:</b> cada divergência tem prazo de 20 dias para ser concluída, com semáforo por dias em análise.</li>
           <li><b>Acurácia nacional:</b> ILA e IRA mês a mês a partir dos inventários do CD e das filiais.</li>
           <li><b>Cancelamentos de pedidos:</b> Pareto por motivo, filial, departamento e autor para identificar ofensores.</li>
         </ul>
       </div>
-      <div class="pic dash wide-pic"><img src="img/painel-sla.jpg" alt="Painel de gestão da análise de inventário: indicador de SLA em 96% e distribuição por dias em análise"></div>
+      <div class="sla-panel" role="img" aria-label="Painel de gestão da análise de inventário: indicador de SLA e quantidade de itens por dias em análise">
+        <div class="sla-g"><h4>Indicador de SLA</h4><div class="fig2" id="gauge"></div><p class="note" style="text-align:center">Prazo de referência: 20 dias por análise</p></div>
+        <div class="sla-h"><h4>Itens por dias em análise</h4><div class="fig2" id="hist"></div><p class="note">Eixo: dias em análise · retrato de um dia do painel</p></div>
+      </div>
     </article>
 
     <div class="acc">
@@ -302,8 +324,8 @@ footer p{color:#d9d8d2}
     <article class="case case-sep">
       <div class="pic"><img src="img/radar-painel.jpg" alt="Ilustração de painel de indicadores em ambiente de armazém"></div>
       <div>
-        <h3>Radar Estratégico de Supply Chain</h3>
-        <p>Portal que desenvolvi com apoio de IA para reunir, em um só lugar, os sinais externos que afetam as decisões das áreas.</p>
+        <h3>Projeto inovador: Radar Supply Chain</h3>
+        <p>Portal desenvolvido por mim em conjunto com outros integrantes da equipe, com apoio de IA, para reunir em um só lugar os sinais externos que afetam as decisões das áreas.</p>
         <div class="radar" aria-label="Blocos monitorados pelo Radar">
           <div class="r"><b>Câmbio</b><span>cotações e variações</span></div>
           <div class="r"><b>Commodities</b><span>preços de referência</span></div>
@@ -320,24 +342,15 @@ footer p{color:#d9d8d2}
   <div class="wrap">
     <div class="sec-head">
       <div><span class="tag">Analista de Projetos e Processos Sr.</span><h2>Onde minha experiência encontra a vaga</h2></div>
-      <p>Cada atividade da vaga ao lado de uma entrega real. Onde ainda estou desenvolvendo, digo isso também.</p>
+      <p>Cada requisito com o que já entrego na prática e a base de formação que sustenta. Onde ainda estou desenvolvendo, digo isso também.</p>
     </div>
     <div class="scroll">
-      <table class="stack">
-        <thead><tr><th>Atividade ou requisito</th><th>Evidência</th></tr></thead>
-        <tbody>
-          <tr><td>Mapear processos e desenhar o modelo futuro</td><td><span class="ok"></span>Macrofluxo das Feiras: processo sem conferência redesenhado e implantado</td></tr>
-          <tr><td>Estruturar e acompanhar projetos</td><td><span class="ok"></span>Transferência UNION → CDSP; unificação 5S + Organização de Estoque com piloto e plano de expansão</td></tr>
-          <tr><td>Indicadores, dashboards e reportes</td><td><span class="ok"></span>Acurácia nacional, Pareto de cancelamentos, meta 90/100 do 5S, Power BI</td></tr>
-          <tr><td>Disseminar padrões e templates</td><td><span class="ok"></span>Modelo único de auditoria para CD e filiais; padrão de endereçamento replicável</td></tr>
-          <tr><td>Implantação de sistemas como ERP e WMS</td><td><span class="ok"></span>Endereçamento da UNION preparado para WMS/SAP; uso de WMS na FedEx</td></tr>
-          <tr><td>Automação e IA aplicada à gestão</td><td><span class="ok"></span>Radar Estratégico de Supply Chain; relatórios com IA; graduação em IA em andamento</td></tr>
-          <tr><td>Certificação em melhoria contínua</td><td><span class="ok"></span>Lean Six Sigma Yellow Belt (FM2S)</td></tr>
-          <tr><td>PMO e metodologias formais de projetos</td><td><span class="dev"></span>Em desenvolvimento: aplico governança prática (piloto, ritmo mensal, meta única) e sigo estudando as metodologias formais</td></tr>
-        </tbody>
+      <table class="stack fit">
+        <thead><tr><th>Requisito da vaga</th><th>Na prática</th><th>Na formação</th></tr></thead>
+        <tbody><tr><td data-l="Requisito">Mapear processos (As-Is / To-Be)</td><td data-l="Na prática"><span class="ok"></span>Macrofluxo das Feiras: processo sem padrão redesenhado e implantado</td><td data-l="Na formação">BPMN e mapeamento de processos (Prototipagem de Sistemas)</td></tr><tr><td data-l="Requisito">Metodologias tradicionais e ágeis</td><td data-l="Na prática"><span class="ok"></span>Projetos conduzidos em etapas, com piloto antes da expansão (5S unificado, UNION)</td><td data-l="Na formação">Scrum, Kanban e Lean (Prototipagem de Sistemas) · Gestão de Projetos – FM2S</td></tr><tr><td data-l="Requisito">Business cases e viabilidade</td><td data-l="Na prática"><span class="dev"></span>Priorização por impacto nos cases; medir o ganho desde o início é o próximo passo</td><td data-l="Na formação">Análise de viabilidade técnica e financeira (Prototipagem de Sistemas)</td></tr><tr><td data-l="Requisito">Melhoria contínua</td><td data-l="Na prática"><span class="ok"></span>Pareto de cancelamentos, auditoria 5S unificada, padronização da UNION</td><td data-l="Na formação">Lean Six Sigma Yellow Belt – FM2S (DMAIC, Pareto, 5S)</td></tr><tr><td data-l="Requisito">Indicadores, dashboards e reportes</td><td data-l="Na prática"><span class="ok"></span>Acurácia nacional, SLA de análise de inventário, painéis em Excel e Power BI</td><td data-l="Na formação">Estatística e análise de dados (graduação) · Power BI: indicadores – Empower Data</td></tr><tr><td data-l="Requisito">Automação e integração de sistemas</td><td data-l="Na prática"><span class="ok"></span>Endereçamento da UNION preparado para WMS/SAP; uso de WMS na FedEx</td><td data-l="Na formação">Modelagem de Banco de Dados e Python (graduação)</td></tr><tr><td data-l="Requisito">IA aplicada à gestão</td><td data-l="Na prática"><span class="ok"></span>Radar Supply Chain, desenvolvido em equipe; relatórios do 5S com IA, sempre com conferência dos números</td><td data-l="Na formação">Sistemas Inteligentes, machine learning e ética e IA nos negócios (graduação)</td></tr><tr><td data-l="Requisito">Gestão de projetos, PMO e portfólio</td><td data-l="Na prática"><span class="dev"></span>Vários projetos em paralelo com governança prática: piloto, ritmo mensal, meta única</td><td data-l="Na formação">Gestão de Projetos – FM2S (em andamento)</td></tr><tr><td data-l="Requisito">Formação superior</td><td data-l="Na prática"><span class="dev"></span>Quase 10 anos de prática na operação que os projetos vão impactar</td><td data-l="Na formação">Tecnólogo em Inteligência Artificial – Cruzeiro do Sul (conclusão em 2028)</td></tr></tbody>
       </table>
     </div>
-    <p class="legend"><span class="ok" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--y);margin-right:6px"></span>entregue · <span style="display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--mut);margin:0 6px 0 4px"></span>em desenvolvimento</p>
+    <p class="legend"><span class="ok"></span>entregue na prática · <span class="dev"></span>em desenvolvimento</p>
   </div>
 </section>
 
@@ -349,12 +362,12 @@ footer p{color:#d9d8d2}
       <div><time>2019</time><b>Conferente de Operação Logística</b><span>FedEx · Guarulhos</span></div>
       <div><time>2021</time><b>Auxiliar de Operação Logística</b><span>FedEx · Cajamar</span></div>
       <div><time>2021–2024</time><b>Assistente de Logística e Transporte</b><span>FedEx · Guarulhos</span></div>
-      <div class="cur"><time>2025</time><b>Analista de Operações Logísticas Pleno</b><span>GHT · CDSP</span></div>
+      <div class="cur"><time>2024</time><b>Analista de Operações Logísticas Pleno</b><span>GHT · CDSP</span></div>
       <div><time>Próximo passo</time><b>Projetos e Processos</b><span>Planejamento Estratégico</span></div>
     </div>
     <div class="edu">
-      <div><h3>Formação</h3><ul><li>Graduação em Inteligência Artificial, Cruzeiro do Sul (2026–2028, em andamento)</li><li>Tecnólogo em Logística, Eniac (não concluído)</li></ul></div>
-      <div><h3>Certificações e cursos</h3><ul><li>Lean Six Sigma Yellow Belt – FM2S</li><li>Fundamentos em Gestão de Pessoas e de Gestão e Liderança – FM2S</li><li>Power BI: indicadores (KPIs) – Empower Data</li><li>QDM – Gestão da Qualidade – FedEx</li></ul></div>
+      <div><h3>Formação</h3><ul><li>Tecnólogo em Inteligência Artificial, Cruzeiro do Sul (2026–2028, em andamento): Prototipagem de Sistemas, Estatística, Modelagem de Banco de Dados, Sistemas Inteligentes</li><li>Tecnólogo em Logística, Eniac (não concluído)</li></ul></div>
+      <div><h3>Certificações e cursos</h3><ul><li>Lean Six Sigma Yellow Belt – FM2S</li><li>Gestão de Projetos – FM2S (em andamento)</li><li>Fundamentos em Gestão de Pessoas e de Gestão e Liderança – FM2S</li><li>Power BI: indicadores (KPIs) – Empower Data</li><li>QDM – Gestão da Qualidade – FedEx</li></ul></div>
       <div><h3>Ferramentas</h3><ul><li>Excel e Power BI</li><li>SPR, WMS e TMS</li><li>IA generativa: assistentes, agentes e análise de dados</li></ul></div>
     </div>
     <div class="logo-strip"><img src="img/ght-logo.png" alt="GHT – Grupo Hidrau Torque">Projetos desenvolvidos na GHT – Grupo Hidrau Torque</div>
@@ -399,6 +412,31 @@ const draw=()=>{
  s.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
 };
 const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+<script>
+{
+const ns=(t,a)=>`<${t} ${Object.entries(a).map(([k,v])=>`${k}="${v}"`).join(' ')}/>`;
+const g=document.getElementById('gauge');
+const dg=()=>{const W=g.clientWidth,H=g.clientHeight,cx=W/2,r=Math.min(W/2-14,H-40),cy=r+16;
+ const pt=(a,rr)=>[cx+rr*Math.cos(Math.PI*(1-a)),cy-rr*Math.sin(Math.PI*(1-a))];
+ let out='<defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#e5482f"/><stop offset=".5" stop-color="#f9a91b"/><stop offset="1" stop-color="#3bb54a"/></linearGradient></defs>';
+ const [x0,y0]=pt(0,r),[x1,y1]=pt(1,r);
+ out+=`<path d="M${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1}" fill="none" stroke="url(#gg)" stroke-width="${Math.max(16,r*.22)}"/>`;
+ const v=.93,[nx,ny]=pt(v,r*.82);
+ out+=`<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="8" fill="#fff"/>`;
+ out+=`<text x="${cx}" y="${cy+30}" text-anchor="middle" style="fill:#fff;font-weight:700">Análises dentro do prazo</text>`;
+ g.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${out}</svg>`};
+const d=[[47,1],[43,1],[41,1],[40,3],[39,1],[36,2],[35,1],[34,9],[33,8],[32,4],[29,1],[28,1],[27,1],[26,4],[25,6],[22,1],[21,28],[20,33],[19,1],[18,2],[15,3],[14,16],[13,1],[12,1],[11,7],[10,2],[8,10],[7,47],[6,2],[4,10],[1,20],[0,1]];
+const h=document.getElementById('hist');
+const dh=()=>{const W=h.clientWidth,H=h.clientHeight,L=6,R=6,T=18,B=24,n=d.length,bw=(W-L-R)/n,mx=Math.max(...d.map(x=>x[1]));
+ let out='';d.forEach(([k,c],i)=>{const bh=(H-T-B)*c/mx,x=L+i*bw,y=H-B-bh;
+  out+=`<rect x="${x+bw*.15}" y="${y}" width="${bw*.7}" height="${Math.max(bh,1.5)}" rx="1.5" fill="#f9a91b"/>`;
+  if(W>=520||c>=10)out+=`<text x="${x+bw/2}" y="${y-5}" text-anchor="middle" style="font-size:11px">${c}</text>`;
+  if(W>=520||i%3==0)out+=`<text x="${x+bw/2}" y="${H-8}" text-anchor="middle" style="font-size:11px">${k}</text>`;});
+ out+=`<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="#555"/>`;
+ h.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${out}</svg>`};
+const r1=new ResizeObserver(dg);r1.observe(g);const r2=new ResizeObserver(dh);r2.observe(h);
 }
 </script>
 </body>
